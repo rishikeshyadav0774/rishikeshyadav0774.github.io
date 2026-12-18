@@ -1,42 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta name="google-site-verification" content="G_JsdCbRy0NlD8nST1YcmtpCDW4OJkTDeAJx1USBDqQ" />
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+<title>Study Hub - Free Study Material</title>
 
-<title>My First Website</title>
-
-<meta name="description"
-content="Welcome to my personal website. Explore my work and skills.">
+<!-- Paste your Google verification meta tag here -->
 
 <style>
-
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
+    margin: 0;
     font-family: Arial, sans-serif;
-    background: #f2f5ff;
+    background: #f3f6fb;
     color: #222;
 }
 
 header {
-    background: #172554;
+    background: #142d4e;
     color: white;
-    padding: 20px;
+    padding: 25px 15px;
     text-align: center;
 }
 
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
 nav {
-    background: #1e40af;
-    padding: 15px;
+    background: #204d78;
+    padding: 13px;
     text-align: center;
 }
 
@@ -44,99 +42,200 @@ nav a {
     color: white;
     text-decoration: none;
     margin: 10px;
+    font-weight: bold;
 }
 
 .hero {
     text-align: center;
-    padding: 70px 20px;
+    padding: 35px 15px;
 }
 
-.hero h1 {
-    font-size: 35px;
-    color: #1e40af;
+.hero h2 {
+    color: #142d4e;
 }
 
-.hero p {
-    margin: 20px;
-    font-size: 18px;
-}
-
-button {
-    background: #2563eb;
-    color: white;
-    padding: 12px 25px;
-    border: none;
+.search-box {
+    width: 90%;
+    max-width: 500px;
+    padding: 14px;
+    border: 1px solid #aaa;
     border-radius: 8px;
+    font-size: 16px;
 }
 
-section {
-    padding: 30px;
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 15px;
+}
+
+.container h2 {
     text-align: center;
+    color: #142d4e;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ddd;
+    text-align: center;
+}
+
+.card h3 {
+    color: #204d78;
+}
+
+.card a {
+    display: inline-block;
+    background: #204d78;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
 }
 
 footer {
-    background: #172554;
+    background: #142d4e;
     color: white;
     text-align: center;
     padding: 20px;
+    margin-top: 40px;
 }
 
+.no-result {
+    text-align: center;
+    display: none;
+}
 </style>
-
 </head>
 
 <body>
 
 <header>
-    <h1>My Website</h1>
-    <p>Welcome to My Digital World</p>
+    <h1>📚 STUDY HUB</h1>
+    <p>Your Learning Library</p>
 </header>
 
 <nav>
     <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
+    <a href="#classes">Classes</a>
+    <a href="#material">Study Material</a>
 </nav>
 
-<div class="hero" id="home">
+<section class="hero" id="home">
+    <h2>Welcome to Study Hub</h2>
+    <p>Find Important Questions, PYQ and Notes in One Place.</p>
 
-    <h1>Hello World!</h1>
+    <input
+    type="text"
+    class="search-box"
+    id="search"
+    placeholder="Search Class, Subject or Topic..."
+    onkeyup="searchMaterial()">
+</section>
 
-    <p>
-    Welcome to my first professional website.
-    </p>
+<section class="container" id="classes">
 
-    <button onclick="alert('Welcome!')">
-    Click Here
-    </button>
+<h2>Choose Your Class</h2>
+
+<div class="cards">
+
+<div class="card searchable">
+    <h3>Class 10th</h3>
+    <p>Important Questions, PYQ & Notes</p>
+    <a href="#material">Explore</a>
+</div>
+
+<div class="card searchable">
+    <h3>Class 12th</h3>
+    <p>Physics, Chemistry, Mathematics</p>
+    <a href="#material">Explore</a>
+</div>
+
+<div class="card searchable">
+    <h3>B.Tech</h3>
+    <p>Engineering Notes and PYQ</p>
+    <a href="#material">Explore</a>
+</div>
+
+</div>
+</section>
+
+<section class="container" id="material">
+
+<h2>Study Material</h2>
+
+<div class="cards">
+
+<div class="card searchable">
+    <h3>Class 10 Maths</h3>
+    <p>Important Questions and PYQ</p>
+    <a href="pdfs/class10-maths.pdf" download>Download PDF</a>
+</div>
+
+<div class="card searchable">
+    <h3>Class 10 Science</h3>
+    <p>Important Questions and Notes</p>
+    <a href="pdfs/class10-science.pdf" download>Download PDF</a>
+</div>
+
+<div class="card searchable">
+    <h3>Class 12 Physics</h3>
+    <p>Important Questions and PYQ</p>
+    <a href="pdfs/class12-physics.pdf" download>Download PDF</a>
+</div>
+
+<div class="card searchable">
+    <h3>B.Tech Mathematics</h3>
+    <p>Engineering Mathematics Notes</p>
+    <a href="pdfs/btech-maths.pdf" download>Download PDF</a>
+</div>
 
 </div>
 
-<section id="about">
-
-    <h2>About Us</h2>
-
-    <p>
-    This is my first website project.
-    I am learning web development.
-    </p>
-
-</section>
-
-<section id="services">
-
-    <h2>Our Services</h2>
-
-    <p>Web Development</p>
-    <p>Website Designing</p>
+<p class="no-result" id="noResult">
+No study material found.
+</p>
 
 </section>
 
 <footer>
-
-    <p>My First Website | 2026</p>
-
+    <h3>STUDY HUB</h3>
+    <p>Learn Today, Succeed Tomorrow.</p>
+    <p>Free Educational Resources</p>
 </footer>
+
+<script>
+function searchMaterial() {
+
+    let input = document.getElementById("search")
+    .value.toLowerCase();
+
+    let cards = document.querySelectorAll(".searchable");
+    let found = 0;
+
+    cards.forEach(function(card) {
+
+        if (card.innerText.toLowerCase().includes(input)) {
+            card.style.display = "";
+            found++;
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+    document.getElementById("noResult").style.display =
+    found === 0 ? "block" : "none";
+}
+</script>
 
 </body>
 </html>
