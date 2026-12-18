@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="google-site-verification" content="O_jxdCkRyGN1D8nx5iIYcmtpiCNA0UjkT0eAjx1U58Oq" />   
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Study Hub | Learn Smarter</title>
 
-<meta name="description" content="Study Hub - PYQs, Important Questions, Notes, Syllabus and Study Materials for students.">
+<meta name="description" content="Study Hub - PYQs, Notes, Important Questions and Study Materials.">
 
-<!-- Google Search Console Verification -->
 <meta name="google-site-verification" content="O_jxdCkRyGN1D8nx5iIYcmtpiCNA0UjkT0eAjx1U58Oq" />
 
 <style>
@@ -47,11 +45,11 @@ header {
 }
 
 .menu-btn {
-    border: none;
-    background: #243b65;
+    background: #29466f;
     color: white;
+    border: none;
     font-size: 25px;
-    padding: 6px 13px;
+    padding: 5px 14px;
     border-radius: 8px;
     cursor: pointer;
 }
@@ -61,16 +59,14 @@ header {
     position: absolute;
     right: 6%;
     top: 65px;
-    background: white;
-    color: #172033;
     width: 210px;
+    background: white;
     border-radius: 10px;
     box-shadow: 0 5px 20px #0002;
     overflow: hidden;
 }
 
 .dropdown button {
-    display: block;
     width: 100%;
     padding: 14px;
     border: none;
@@ -81,7 +77,7 @@ header {
 }
 
 .dropdown button:hover {
-    background: #eef2ff;
+    background: #edf2ff;
 }
 
 .show {
@@ -97,19 +93,18 @@ header {
 
 .hero h1 {
     font-size: 36px;
-    margin-bottom: 14px;
+    margin-bottom: 15px;
 }
 
 .hero p {
-    color: #e3e9f5;
-    font-size: 16px;
     line-height: 1.6;
+    color: #e5eaf5;
 }
 
 .search-box {
-    margin: 25px auto 0;
-    max-width: 550px;
     display: flex;
+    max-width: 550px;
+    margin: 25px auto 0;
 }
 
 .search-box input {
@@ -124,9 +119,9 @@ header {
     padding: 14px 20px;
     border: none;
     background: #fca311;
+    font-weight: bold;
     cursor: pointer;
     border-radius: 0 8px 8px 0;
-    font-weight: bold;
 }
 
 .container {
@@ -157,10 +152,9 @@ header {
 
 .card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 7px 18px #00000018;
 }
 
-.card .icon {
+.icon {
     font-size: 34px;
     margin-bottom: 12px;
 }
@@ -182,6 +176,7 @@ header {
     padding: 25px;
     margin-top: 25px;
     border-radius: 12px;
+    box-shadow: 0 3px 12px #0000000c;
 }
 
 .panel h2 {
@@ -225,22 +220,32 @@ header {
     text-decoration: none;
     padding: 9px 13px;
     border-radius: 6px;
-    white-space: nowrap;
 }
 
 .info-box {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    line-height: 1.8;
-    margin-top: 20px;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.info-box p {
+    margin-bottom: 10px;
+}
+
+.close-btn {
+    float: right;
+    border: none;
+    background: #e8edfa;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
 }
 
 .chat-section {
     background: white;
     border-radius: 12px;
     padding: 25px;
-    margin-top: 30px;
+    margin-top: 35px;
+    box-shadow: 0 3px 12px #0000000c;
 }
 
 .chat-section h2 {
@@ -250,11 +255,12 @@ header {
 .chat-info {
     color: #667085;
     font-size: 14px;
+    line-height: 1.6;
     margin-bottom: 15px;
 }
 
 .chat-messages {
-    height: 220px;
+    height: 230px;
     overflow-y: auto;
     background: #f4f6fb;
     padding: 15px;
@@ -268,6 +274,7 @@ header {
     border-radius: 8px;
     margin-bottom: 10px;
     line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 .user-message {
@@ -332,7 +339,7 @@ footer {
         <button onclick="showClass('Class 10')">Class 10</button>
         <button onclick="showClass('Class 12')">Class 12</button>
         <button onclick="showClass('B.Tech')">B.Tech</button>
-        <button onclick="showInfo('about')">About</button>
+        <button onclick="showInfo('about')">About Us</button>
         <button onclick="showInfo('help')">Help</button>
         <button onclick="showInfo('contact')">Contact</button>
     </div>
@@ -340,79 +347,116 @@ footer {
 
 <section class="hero">
     <h1>Welcome to Study Hub</h1>
-    <p>Your Learning Partner – Notes, PYQs, Important Questions and More.</p>
+    <p>Your Learning Partner – Notes, PYQs and Important Questions.</p>
 
     <div class="search-box">
         <input type="text" id="searchInput"
-        placeholder="Search your subject or study material...">
+        placeholder="Search study materials...">
         <button onclick="searchMaterial()">Search</button>
     </div>
 </section>
 
 <main class="container">
 
-    <h2 class="section-title">Choose Your Class</h2>
+<h2 class="section-title">Choose Your Class</h2>
 
-    <div class="cards">
-        <div class="card" onclick="showClass('Class 10')">
-            <div class="icon">📘</div>
-            <h3>Class 10</h3>
-            <p>Notes, PYQs and Important Questions.</p>
-        </div>
+<div class="cards">
 
-        <div class="card" onclick="showClass('Class 12')">
-            <div class="icon">📗</div>
-            <h3>Class 12</h3>
-            <p>Board Exam Preparation Materials.</p>
-        </div>
-
-        <div class="card" onclick="showClass('B.Tech')">
-            <div class="icon">🎓</div>
-            <h3>B.Tech</h3>
-            <p>Engineering Notes, PYQs and Syllabus.</p>
-        </div>
+    <div class="card" onclick="showClass('Class 10')">
+        <div class="icon">📘</div>
+        <h3>Class 10</h3>
+        <p>Notes, PYQs and Important Questions.</p>
     </div>
 
-    <section class="panel" id="classPanel">
-        <h2 id="classTitle">Study Materials</h2>
+    <div class="card" onclick="showClass('Class 12')">
+        <div class="icon">📗</div>
+        <h3>Class 12</h3>
+        <p>Board Exam Preparation Materials.</p>
+    </div>
 
-        <div class="tabs">
-            <button class="active" onclick="showCategory('PYQ',this)">PYQ</button>
-            <button onclick="showCategory('Important Questions',this)">Important Questions</button>
-            <button onclick="showCategory('Notes',this)">Notes</button>
-            <button onclick="showCategory('Syllabus',this)">Syllabus</button>
-            <button onclick="showCategory('Study Materials',this)">Study Materials</button>
+    <div class="card" onclick="showClass('B.Tech')">
+        <div class="icon">🎓</div>
+        <h3>B.Tech</h3>
+        <p>Engineering Notes, PYQs and Syllabus.</p>
+    </div>
+
+</div>
+
+<!-- CLASS MATERIALS -->
+
+<section class="panel" id="classPanel">
+
+    <button class="close-btn" onclick="closePanels()">✕ Close</button>
+
+    <h2 id="classTitle">Study Materials</h2>
+
+    <div class="tabs">
+
+        <button class="active"
+        onclick="showCategory('PYQ',this)">PYQ</button>
+
+        <button onclick="showCategory('Important Questions',this)">
+        Important Questions</button>
+
+        <button onclick="showCategory('Notes',this)">Notes</button>
+
+        <button onclick="showCategory('Syllabus',this)">Syllabus</button>
+
+        <button onclick="showCategory('Study Materials',this)">
+        Study Materials</button>
+
+    </div>
+
+    <div id="materialList">
+        Select a category.
+    </div>
+
+</section>
+
+<!-- ABOUT / HELP / CONTACT -->
+
+<section class="panel" id="infoPanel">
+
+    <button class="close-btn" onclick="closePanels()">✕ Close</button>
+
+    <h2 id="infoTitle"></h2>
+
+    <div class="info-box" id="infoText"></div>
+
+</section>
+
+<!-- AI ASSISTANT -->
+
+<section class="chat-section" id="ai">
+
+    <h2>🤖 AI Study Assistant</h2>
+
+    <p class="chat-info">
+        Ask questions about your studies.
+        AI integration is coming soon.
+    </p>
+
+    <div class="chat-messages" id="chatMessages">
+
+        <div class="message">
+            Hello! Welcome to Study Hub. 👋
+            <br>
+            Your Study Assistant will be available
+            after AI service integration.
         </div>
 
-        <div id="materialList">
-            <p>Select a category to view materials.</p>
-        </div>
-    </section>
+    </div>
 
-    <section class="panel" id="infoPanel">
-        <h2 id="infoTitle"></h2>
-        <p id="infoText"></p>
-    </section>
+    <form class="chat-form" onsubmit="sendMessage(event)">
 
-    <section class="chat-section" id="ai">
-        <h2>🤖 AI Study Assistant</h2>
-        <p class="chat-info">
-            Ask questions about your studies and get learning support.
-        </p>
+        <input type="text" id="chatInput"
+        placeholder="Ask your study question..." required>
 
-        <div class="chat-messages" id="chatMessages">
-            <div class="message">
-                Hello! Welcome to Study Hub. 👋<br>
-                AI Assistant integration is coming soon.
-            </div>
-        </div>
+        <button type="submit">Send</button>
 
-        <form class="chat-form" onsubmit="sendMessage(event)">
-            <input type="text" id="chatInput"
-            placeholder="Ask your study question..." required>
-            <button type="submit">Send</button>
-        </form>
-    </section>
+    </form>
+
+</section>
 
 </main>
 
@@ -426,110 +470,174 @@ footer {
 
 let currentClass = "Class 10";
 
+/* MENU */
+
 function toggleMenu() {
     document.getElementById("menu").classList.toggle("show");
 }
 
+/* CLASS SECTION */
+
 function showClass(className) {
+
     currentClass = className;
 
     document.getElementById("menu").classList.remove("show");
+
     document.getElementById("infoPanel").style.display = "none";
 
     document.getElementById("classPanel").style.display = "block";
-    document.getElementById("classTitle").innerText = className + " Materials";
+
+    document.getElementById("classTitle").innerText =
+    className + " Materials";
 
     showCategory("PYQ", document.querySelector(".tabs button"));
-
-    document.getElementById("classPanel").scrollIntoView({
-        behavior: "smooth"
-    });
 }
 
+/* CATEGORY */
+
 function showCategory(category, button) {
+
     document.querySelectorAll(".tabs button").forEach(btn => {
         btn.classList.remove("active");
     });
 
-    if (button) button.classList.add("active");
+    if(button) {
+        button.classList.add("active");
+    }
 
     document.getElementById("materialList").innerHTML = `
         <div class="material">
             <span>${currentClass} - ${category}</span>
             <span>Coming Soon</span>
         </div>
-        <p>Study materials will be added here soon.</p>
+
+        <p>Study materials will be uploaded here soon.</p>
     `;
 }
 
+/* ABOUT / HELP / CONTACT */
+
 function showInfo(type) {
+
     document.getElementById("menu").classList.remove("show");
+
     document.getElementById("classPanel").style.display = "none";
 
-    const panel = document.getElementById("infoPanel");
-    const title = document.getElementById("infoTitle");
-    const content = document.getElementById("infoText");
+    let panel = document.getElementById("infoPanel");
 
-    const data = {
-        about: [
-            "About Study Hub",
-            "Study Hub is a learning platform for students. Here students can find Previous Year Questions, Important Questions, Notes, Syllabus and other study materials."
-        ],
-        help: [
-            "Help Center",
-            "Choose your class, select a category and open the available study material. For any problem, contact the Study Hub team."
-        ],
-        contact: [
-            "Contact Us",
-            "For suggestions, corrections or study material requests, contact the Study Hub team."
-        ]
-    };
+    let title = document.getElementById("infoTitle");
 
-    title.innerText = data[type][0];
-    content.innerText = data[type][1];
+    let content = document.getElementById("infoText");
+
+    if(type === "about") {
+
+        title.innerText = "About Us";
+
+        content.innerHTML = `
+            <p><b>Name:</b> Rishikesh Yadav</p>
+
+            <p><b>Graduation:</b> B.Tech</p>
+
+            <p><b>Branch:</b> Information Technology (IT)</p>
+
+            <hr>
+
+            <p>
+            Study Hub is an educational platform created
+            to provide students with PYQs, Important Questions,
+            Notes, Syllabus and Study Materials.
+            </p>
+        `;
+
+    }
+
+    else if(type === "help") {
+
+        title.innerText = "Help Center";
+
+        content.innerHTML = `
+            <p>1. Choose your class.</p>
+            <p>2. Select your required category.</p>
+            <p>3. Open available study materials.</p>
+            <p>4. Download the required PDF.</p>
+            <p>More help features will be added soon.</p>
+        `;
+
+    }
+
+    else if(type === "contact") {
+
+        title.innerText = "Contact Us";
+
+        content.innerHTML = `
+            <p>For suggestions, corrections and study material requests, contact the Study Hub team.</p>
+            <p>Contact details will be added soon.</p>
+        `;
+
+    }
+
     panel.style.display = "block";
-
-    panel.scrollIntoView({behavior:"smooth"});
 }
 
-function searchMaterial() {
-    const query = document.getElementById("searchInput").value.trim();
+/* CLOSE PANELS */
 
-    if (!query) {
+function closePanels() {
+
+    document.getElementById("classPanel").style.display = "none";
+
+    document.getElementById("infoPanel").style.display = "none";
+
+}
+
+/* SEARCH */
+
+function searchMaterial() {
+
+    let query = document.getElementById("searchInput").value.trim();
+
+    if(!query) {
         alert("Please enter a subject or material name.");
         return;
     }
 
-    alert("Search feature will be connected to the study material library soon.");
+    alert("Search library will be connected when study materials are uploaded.");
 }
+
+/* CHAT PREVIEW */
 
 function sendMessage(event) {
+
     event.preventDefault();
 
-    const input = document.getElementById("chatInput");
-    const messages = document.getElementById("chatMessages");
-    const question = input.value.trim();
+    let input = document.getElementById("chatInput");
 
-    if (!question) return;
+    let messages = document.getElementById("chatMessages");
 
-    messages.innerHTML += `
-        <div class="message user-message">
-            <b>You:</b> ${escapeHTML(question)}
-        </div>
-        <div class="message">
-            <b>Study Hub:</b> AI service is not connected yet.
-            The AI assistant will start answering once its secure backend is connected.
-        </div>
-    `;
+    let question = input.value.trim();
+
+    if(!question) return;
+
+    let userMessage = document.createElement("div");
+
+    userMessage.className = "message user-message";
+
+    userMessage.textContent = "You: " + question;
+
+    messages.appendChild(userMessage);
+
+    let reply = document.createElement("div");
+
+    reply.className = "message";
+
+    reply.textContent =
+    "AI service is not connected yet. A secure AI backend is required to answer questions.";
+
+    messages.appendChild(reply);
 
     input.value = "";
-    messages.scrollTop = messages.scrollHeight;
-}
 
-function escapeHTML(text) {
-    const div = document.createElement("div");
-    div.textContent = text;
-    return div.innerHTML;
+    messages.scrollTop = messages.scrollHeight;
 }
 
 </script>
