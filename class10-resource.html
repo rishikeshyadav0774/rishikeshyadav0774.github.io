@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10 Resources | Study Hub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f5fb;color:#172033}
+header{background:#14213d;color:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:23px;font-weight:800;color:#fff;text-decoration:none}.brand span{color:#ffb21c}
+.back{color:#fff;text-decoration:none;background:#263e68;padding:10px 13px;border-radius:9px;font-size:14px}
+.hero{background:linear-gradient(120deg,#203fa9,#5278f0);color:white;padding:30px 6%}
+.hero h1{margin:0 0 7px;font-size:29px}.hero p{margin:0;color:#e9edff}
+main{max-width:950px;margin:25px auto;padding:0 16px 35px}
+.info{background:#fff;border:1px solid #e3e7ef;border-radius:14px;padding:17px;margin-bottom:18px;color:#596579;font-size:14px}
+h2{font-size:21px;margin:22px 0 13px}
+.subjects{display:grid;grid-template-columns:1fr;gap:12px}
+.subject{background:#fff;border:1px solid #e3e7ef;border-radius:14px;padding:18px}
+.subject h3{margin:0 0 6px;font-size:18px}.subject p{margin:0;color:#667085;font-size:14px}
+.filelink{display:inline-block;margin-top:12px;background:#edf1ff;color:#2448bb;padding:9px 12px;border-radius:8px;font-size:13px;font-weight:bold;text-decoration:none}
+.empty{margin-top:12px;padding:11px;background:#fafbff;border:1px dashed #cbd3e1;border-radius:9px;color:#667085;font-size:13px}
+footer{text-align:center;color:#667085;padding:20px;font-size:13px}
+@media(min-width:650px){.subjects{grid-template-columns:1fr 1fr}.hero{padding:38px 8%}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">Study <span>Hub</span></a><a class="back" href="class10.html">← Class 10</a></header>
+<section class="hero"><h1 id="pageTitle">Class 10 Resources</h1><p>Subject select karein aur apna study material kholein.</p></section>
+<main>
+<div class="info">📌 Abhi yahan subject-wise sections taiyar hain. PDF dikhane ke liye us subject ki PDF GitHub repository mein upload karke uska link is page mein add karna hoga.</div>
+<h2>Choose Subject / विषय चुनें</h2>
+<div class="subjects" id="subjects"></div>
+</main>
+<footer>© 2026 Study Hub</footer>
+<script>
+const params = new URLSearchParams(location.search);
+const type = params.get('type') || 'pyq';
+const categories = {
+  pyq: ['Previous Year Questions (PYQ)', 'पुराने वर्षों के प्रश्न पत्र'],
+  important: ['Important Questions', 'महत्वपूर्ण प्रश्न'],
+  notes: ['Notes', 'विषयवार नोट्स'],
+  syllabus: ['Syllabus', 'पाठ्यक्रम'],
+  materials: ['Study Materials', 'अध्ययन सामग्री']
+};
+const subjects = [
+  ['Mathematics','गणित'],['Science','विज्ञान'],['Social Science','सामाजिक विज्ञान'],
+  ['Hindi','हिंदी'],['English','अंग्रेज़ी'],['Sanskrit','संस्कृत']
+];
+const chosen = categories[type] || categories.pyq;
+document.title = chosen[0] + ' | Study Hub';
+document.getElementById('pageTitle').textContent = chosen[0];
+document.getElementById('subjects').innerHTML = subjects.map((s,i) => `
+  <article class="subject">
+    <h3>${['➗','🔬','🌍','अ','🔤','📖'][i]} ${s[0]}</h3>
+    <p>${s[1]}</p>
+    <div class="empty">Is subject ka ${chosen[0]} PDF abhi add nahi hua hai.</div>
+    <!-- PDF upload karne ke baad neeche diye link ko update karein:
+    <a class="filelink" href="materials/class10/${type}/filename.pdf" target="_blank">📄 Open PDF</a>
+    -->
+  </article>`).join('');
+</script>
+</body>
+</html>

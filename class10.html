@@ -1,1 +1,37 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Class 10 | Study Hub</title><link rel="stylesheet" href="style.css"></head><body><header><a class="brand" href="index.html">Study <span>Hub</span></a><button class="menu-btn" onclick="toggleMenu()">☰</button><nav id="menu" class="menu"><a href="class10.html">Class 10</a><a href="class12.html">Class 12</a><a href="btech.html">B.Tech</a><a href="about.html">About Us</a><a href="help.html">Help</a><a href="contact.html">Contact</a><a href="ai.html">AI Assistant</a></nav></header><main class="page-wrap"><a class="back" href="index.html">← Home</a><section class="page-heading"><h1>Class 10</h1><p>Board exam preparation resources</p></section><section class="panel"><h2>Study Categories</h2><div class="resource-list"><div class="resource"><h3>📄 Previous Year Questions (PYQ)</h3><p class="muted">Subject-wise question papers will be added here.</p></div><div class="resource"><h3>⭐ Important Questions</h3><p class="muted">Exam-focused questions will be added here.</p></div><div class="resource"><h3>📝 Notes</h3><p class="muted">Chapter-wise notes will be added here.</p></div><div class="resource"><h3>📚 Syllabus</h3><p class="muted">Latest syllabus will be added here.</p></div><div class="resource"><h3>📥 Study Materials</h3><p class="muted">PDF resources will be added here.</p></div></div></section></main><footer><b>Study Hub</b><p><a href="about.html">About</a> · <a href="contact.html">Contact</a></p></footer><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10 | Study Hub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f5fb;color:#172033}
+header{background:#14213d;color:#fff;padding:22px 6%;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:25px;font-weight:800}.brand span{color:#ffb21c}
+header a{color:white;text-decoration:none}.menu{background:#263e68;border:0;color:#fff;border-radius:10px;padding:12px 18px;font-size:22px}
+main{max-width:900px;margin:34px auto;background:#fff;padding:30px;border-radius:20px}
+h1{font-size:29px;margin:0 0 8px} .sub{color:#667085;margin:0 0 25px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+.card{display:block;text-decoration:none;color:inherit;background:#fbfcff;border:1px solid #e3e7ef;border-radius:16px;padding:22px;transition:.15s}
+.card:hover{border-color:#3157d5;transform:translateY(-2px)}
+.card h2{font-size:21px;margin:0 0 25px}.card p{color:#667085;font-size:17px;margin:0}
+footer{text-align:center;color:#667085;padding:22px;font-size:13px}
+@media(min-width:650px){.grid{grid-template-columns:1fr 1fr}main{padding:34px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">Study <span>Hub</span></a><a href="index.html" aria-label="Home">⌂ Home</a></header>
+<main>
+<h1>Class 10 — Study Categories</h1>
+<p class="sub">Choose a category. Uske andar subject-wise material milega.</p>
+<div class="grid">
+<a class="card" href="class10-resource.html?type=pyq"><h2>📄 Previous Year Questions (PYQ)</h2><p>Subject-wise question papers yahan dekhein.</p></a>
+<a class="card" href="class10-resource.html?type=important"><h2>⭐ Important Questions</h2><p>Exam-focused questions yahan dekhein.</p></a>
+<a class="card" href="class10-resource.html?type=notes"><h2>📝 Notes</h2><p>Chapter-wise notes yahan dekhein.</p></a>
+<a class="card" href="class10-resource.html?type=syllabus"><h2>📚 Syllabus</h2><p>Subject-wise syllabus yahan dekhein.</p></a>
+<a class="card" href="class10-resource.html?type=materials"><h2>📥 Study Materials</h2><p>PDF resources yahan dekhein.</p></a>
+</div>
+</main>
+<footer>© 2026 Study Hub</footer>
+</body>
+</html>
