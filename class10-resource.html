@@ -49,15 +49,28 @@ const subjects = [
 const chosen = categories[type] || categories.pyq;
 document.title = chosen[0] + ' | Study Hub';
 document.getElementById('pageTitle').textContent = chosen[0];
-document.getElementById('subjects').innerHTML = subjects.map((s,i) => `
-  <article class="subject">
-    <h3>${['➗','🔬','🌍','अ','🔤','📖'][i]} ${s[0]}</h3>
-    <p>${s[1]}</p>
-    <div class="empty">Is subject ka ${chosen[0]} PDF abhi add nahi hua hai.</div>
-    <!-- PDF upload karne ke baad neeche diye link ko update karein:
-    <a class="filelink" href="materials/class10/${type}/filename.pdf" target="_blank">📄 Open PDF</a>
-    -->
-  </article>`).join('');
+ document.getElementById('subjects').innerHTML = subjects.map((s,i) => {
+    let pdfFile = '';
+
+    if (s[0] === 'Mathematics') {
+        pdfFile = 'Class_10_Maths_Important_PYQ_Practice_Study_Hub.pdf';
+    }
+
+    if (s[0] === 'Science') {
+        pdfFile = 'Class_10_Science_Important_PYQ_Practice_Study_Hub.pdf';
+    }
+
+    return `
+        <article class="subject">
+            <h3>${s[0]} (${s[1]})</h3>
+            <p>${s[1]}</p>
+            ${pdfFile
+                ? `<a class="filelink" href="${pdfFile}" target="_blank">📄 Open / Download PDF</a>`
+                : `<div class="empty">PDF अभी उपलब्ध नहीं है।</div>`
+            }
+        </article>
+    `;
+}).join('');
 </script>
 </body>
 </html>
