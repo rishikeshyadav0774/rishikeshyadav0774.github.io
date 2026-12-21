@@ -65,7 +65,7 @@ document.getElementById('pageTitle').textContent = chosen[0];
             <h3>${s[0]} (${s[1]})</h3>
             <p>${s[1]}</p>
             ${pdfFile
-                ? `<a class="filelink" href="${pdfFile}" target="_blank">📄 Open / Download PDF</a>`
+                <a class="filelink" href="${pdfFile}" download>📥 Download PDF</a>
                 : `<div class="empty">PDF अभी उपलब्ध नहीं है।</div>`
             }
         </article>
