@@ -60,16 +60,16 @@ document.getElementById('pageTitle').textContent = chosen[0];
         pdfFile = 'Class_10_Science_Important_PYQ_Practice_Study_Hub.pdf';
     }
 
-    return `
-        <article class="subject">
-            <h3>${s[0]} (${s[1]})</h3>
-            <p>${s[1]}</p>
-            ${pdfFile
-                <a class="filelink" href="${pdfFile}" download>📥 Download PDF</a>
-                : `<div class="empty">PDF अभी उपलब्ध नहीं है।</div>`
-            }
-        </article>
-    `;
+  return `
+    <article class="subject">
+        <h3>${s[0]} (${s[1]})</h3>
+        <p>${s[1]}</p>
+        ${pdfFile
+            ? `<a class="filelink" href="${pdfFile}" download>📥 Download PDF</a>`
+            : `<div class="empty">PDF अभी उपलब्ध नहीं है।</div>`
+        }
+    </article>
+`;
 }).join('');
 </script>
 </body>
