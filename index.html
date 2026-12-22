@@ -1,23 +1,85 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Study Hub | Home</title>
 <meta name="description" content="Study Hub: PYQs, notes, important questions and study materials.">
 <meta name="google-site-verification" content="O_jxdCkRyGN1D8nx5iIYcmtpiCNA0UjkT0eAjx1U58Oq">
 <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header><a class="brand" href="index.html">Study <span>Hub</span></a><button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
-<nav id="menu" class="menu"><a href="class10.html">Class 10</a><a href="class12.html">Class 12</a><a href="btech.html">B.Tech</a><a href="about.html">About Us</a><a href="help.html">Help</a><a href="contact.html">Contact</a><a href="ai.html">AI Assistant</a></nav></header>
-<main>
-<section class="hero"><p class="eyebrow">LEARN • PRACTISE • GROW</p><h1>Your Learning Partner</h1><p>Find previous year questions, important questions, notes, syllabus and study materials in one place.</p><div class="search-row"><input id="siteSearch" placeholder="Search classes or study materials"><button onclick="searchSite()">Search</button></div></section>
-<section class="section"><h2>Choose Your Class</h2><div class="grid">
-<a class="card" href="class10.html"><div class="icon">📘</div><h3>Class 10</h3><p>Board preparation resources and subject-wise material.</p><span class="card-link">Explore Class 10 →</span></a>
-<a class="card" href="class12.html"><div class="icon">📗</div><h3>Class 12</h3><p>Science and other subject learning resources.</p><span class="card-link">Explore Class 12 →</span></a>
-<a class="card" href="btech.html"><div class="icon">🎓</div><h3>B.Tech</h3><p>Semester-wise engineering study resources.</p><span class="card-link">Explore B.Tech →</span></a>
-</div></section>
-<section class="section highlight"><div><h2>Need help with a topic?</h2><p>Visit the Study Assistant page. AI answering will be enabled after a secure AI service is connected.</p></div><a class="button" href="ai.html">Open Study Assistant</a></section>
-</main>
-<footer><b>Study Hub</b><p>Learn Today, Build Your Tomorrow.</p><p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="help.html">Help</a></p><small>© 2026 Study Hub</small></footer>
-<script src="script.js"></script></body></html>
+</head><body><header>
+<a class="brand" href="index.html">Study <span>Hub</span></a>
+<button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button><nav id="menu" class="menu">
+<a href="class10.html">Class 10</a>
+<a href="class12.html">Class 12</a>
+<a href="btech.html">B.Tech</a>
+<a href="about.html">About Us</a>
+<a href="help.html">Help</a>
+<a href="contact.html">Contact</a>
+<a href="ai.html">AI Assistant</a>
+</nav>
+</header><main><section class="hero">
+<p class="eyebrow">LEARN • PRACTISE • GROW</p>
+<h1>Your Learning Partner</h1>
+<p>Find previous year questions, important questions, notes, syllabus and study materials in one place.</p><div class="search-row">
+<input id="siteSearch" placeholder="Search classes or study materials">
+<button onclick="searchSite()">Search</button>
+</div>
+</section><section class="section">
+<h2>Choose Your Class</h2><div class="grid"><a class="card" href="class10.html">
+<div class="icon">📘</div>
+<h3>Class 10</h3>
+<p>Board preparation resources and subject-wise material.</p>
+<span class="card-link">Explore Class 10 →</span>
+</a><a class="card" href="class12.html">
+<div class="icon">📗</div>
+<h3>Class 12</h3>
+<p>Science and other subject learning resources.</p>
+<span class="card-link">Explore Class 12 →</span>
+</a><a class="card" href="btech.html">
+<div class="icon">🎓</div>
+<h3>B.Tech</h3>
+<p>Semester-wise engineering study resources.</p>
+<span class="card-link">Explore B.Tech →</span>
+</a></div>
+</section><section class="section highlight">
+<div>
+<h2>Need help with a topic?</h2>
+<p>Visit the Study Assistant page. AI answering will be enabled after a secure AI service is connected.</p>
+</div>
+<a class="button" href="ai.html">Open Study Assistant</a>
+</section><!-- STUDY HUB RATING SYSTEM --><section class="section" id="ratingSection"><div class="panel"><h2>⭐ Rate Study Hub</h2><p class="muted">
+Your feedback helps us improve Study Hub.
+</p><div id="loginArea">
+<button type="button" class="button" id="googleLogin">
+🔐 Continue with Google
+</button>
+</div><div id="userArea" hidden><div class="profile-line">
+<img id="userPhoto" src="" alt="Profile" width="42" height="42" style="border-radius:50%;vertical-align:middle;object-fit:cover;">
+<strong id="userName"></strong>
+<button type="button" id="logoutBtn">Logout</button>
+</div><h3>Give Your Rating</h3><div id="starRating" aria-label="Choose rating">
+<button type="button" data-rating="1">☆</button>
+<button type="button" data-rating="2">☆</button>
+<button type="button" data-rating="3">☆</button>
+<button type="button" data-rating="4">☆</button>
+<button type="button" data-rating="5">☆</button>
+</div><p id="ratingText">Select 1 to 5 stars</p><label for="reviewText"><strong>Write your review</strong></label>
+
+<textarea id="reviewText" rows="4" maxlength="500" placeholder="Share your experience with Study Hub..."></textarea><button type="button" class="button" id="submitReview">
+Submit Review
+</button><p id="reviewMessage" aria-live="polite"></p></div></div><div class="panel"><h2>Student Feedback</h2><div id="ratingSummary">
+<h3>⭐ <span id="averageRating">0.0</span> / 5</h3>
+<p><span id="totalReviews">0</span> Reviews</p>
+</div><div id="reviewsList">
+<p class="muted">Loading reviews...</p>
+</div></div></section></main><footer>
+<b>Study Hub</b>
+<p>Learn Today, Build Your Tomorrow.</p>
+<p>
+<a href="about.html">About</a> ·
+<a href="contact.html">Contact</a> ·
+<a href="help.html">Help</a>
+</p>
+<small>© 2026 Study Hub</small>
+</footer><script src="script.js"></script></body>
+</html>
