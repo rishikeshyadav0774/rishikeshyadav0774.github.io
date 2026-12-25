@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Class 10 Resources | Study Hub</title>
 
 <style>
@@ -24,12 +25,12 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .brand {
     font-size: 23px;
-    font-weight: 800;
+    font-weight: bold;
     color: white;
     text-decoration: none;
 }
@@ -43,11 +44,11 @@ header {
     text-decoration: none;
     background: #263e68;
     padding: 9px 13px;
-    border-radius: 9px;
+    border-radius: 8px;
 }
 
 .hero {
-    background: linear-gradient(120deg, #203fa9, #5278f0);
+    background: linear-gradient(120deg,#203fa9,#5278f0);
     color: white;
     padding: 30px 6%;
 }
@@ -118,6 +119,10 @@ h2 {
     text-decoration: none;
 }
 
+.filelink:hover {
+    background: #dce5ff;
+}
+
 .empty {
     margin-top: 12px;
     padding: 11px;
@@ -157,14 +162,14 @@ footer {
 
 <section class="hero">
     <h1 id="pageTitle">Class 10 Resources</h1>
-    <p>Subject select karein aur apna study material kholein.</p>
+    <p>Choose your subject and access study materials.</p>
 </section>
 
 <main>
 
     <div class="info">
-        📌 Yahan subject-wise study material diya gaya hai.
-        Apne subject ko select karein.
+        📚 यहाँ subject-wise study material दिया गया है।
+        अपना subject चुनें।
     </div>
 
     <h2>Choose Subject / विषय चुनें</h2>
@@ -197,7 +202,7 @@ const categories = {
 
     notes: [
         'Notes',
-        'विषयवार नोट्स'
+        'विस्तृत नोट्स'
     ],
 
     syllabus: [
@@ -213,53 +218,117 @@ const categories = {
 };
 
 const subjects = [
+
     ['Mathematics', 'गणित'],
     ['Science', 'विज्ञान'],
     ['Social Science', 'सामाजिक विज्ञान'],
     ['Hindi', 'हिंदी'],
     ['English', 'अंग्रेजी'],
     ['Sanskrit', 'संस्कृत']
+
 ];
+
+const files = {
+
+    'English': {
+
+        pyq: [
+            [
+                'UP_Board_Class_10_English_200_Practice_Questions.pdf',
+                '253 English Practice Questions'
+            ]
+        ],
+
+        important: [
+            [
+                'Class_10_English_Important_PYQ_Practice_Study_Hub.pdf',
+                '50 English Important Questions'
+            ]
+        ]
+
+    },
+
+    'Mathematics': {
+
+        important: [
+            [
+                'Class_10_Maths_Important_PYQ_Practice_Study_Hub.pdf',
+                'Maths Important Questions'
+            ]
+        ]
+
+    },
+
+    'Science': {
+
+        important: [
+            [
+                'Class_10_Science_Important_PYQ_Practice_Study_Hub.pdf',
+                'Science Important Questions'
+            ]
+        ]
+
+    }
+
+};
 
 const chosen = categories[type] || categories.pyq;
 
 document.title = chosen[0] + ' | Study Hub';
 
-document.getElementById('pageTitle').textContent = chosen[0];
+document.getElementById('pageTitle').textContent =
+    chosen[0] + ' / ' + chosen[1];
 
 document.getElementById('subjects').innerHTML =
-subjects.map((s) => {
+subjects.map(s => {
 
-    let pdfFile = '';
+    const subjectName = s[0];
 
-    if (type === 'important' && s[0] === 'Mathematics') {
-        pdfFile = 'Class_10_Maths_Important_PYQ_Practice_Study_Hub.pdf';
-    }
+    const subjectFiles =
+        files[subjectName] &&
+        files[subjectName][type]
+        ? files[subjectName][type]
+        : [];
 
-    if (type === 'important' && s[0] === 'Science') {
-        pdfFile = 'Class_10_Science_Important_PYQ_Practice_Study_Hub.pdf';
+    let links = '';
+
+    if (subjectFiles.length > 0) {
+
+        links = subjectFiles.map(file => `
+
+            <a class="filelink"
+               href="${file[0]}"
+               target="_blank"
+               rel="noopener">
+
+               📥 ${file[1]}
+
+            </a>
+
+        `).join('');
+
+    } else {
+
+        links = `
+            <div class="empty">
+                PDF अभी अपलोड नहीं हुई है।
+            </div>
+        `;
+
     }
 
     return `
+
         <article class="subject">
 
             <h3>${s[0]} (${s[1]})</h3>
 
-            <p>${chosen[0]} - ${s[1]}</p>
+            <p>${chosen[0]}</p>
 
-            ${
-                pdfFile
-                ? `<a class="filelink"
-                    href="${pdfFile}"
-                    download>
-                    📥 Download PDF
-                   </a>`
-                : `<div class="empty">
-                    PDF अभी उपलब्ध नहीं है।
-                   </div>`
-            }
+            ${links}
 
         </article>
+
     `;
 
 }).join('');
